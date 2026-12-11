@@ -1,6 +1,6 @@
 # Examen Final · Reconocimiento con CDP/LLDP y mitigación
 
-> ▶️ **Video de la demostración:** VIDEO_PENDIENTE
+> ▶️ **Video de la demostración:** [https://www.youtube.com/watch?v=R5k33nVRy4E](https://www.youtube.com/watch?v=R5k33nVRy4E)
 
 **Estudiante:** Gregorys Morel Duluc · **Matrícula:** 2025-0035 · **Materia:** Seguridad de Redes · **ITLA**
 
