@@ -1,0 +1,34 @@
+! R1-2025-0035 - Router c7200 (ISP/gateway inter-VLAN)
+version 15.2
+hostname R1-2025-0035
+no ip domain lookup
+ip cef
+!
+interface FastEthernet0/0
+ no ip address
+ duplex full
+!
+interface FastEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 172.20.35.1 255.255.255.0
+!
+interface FastEthernet0/0.99
+ encapsulation dot1Q 99
+ ip address 10.20.35.1 255.255.255.0
+!
+interface FastEthernet1/0
+ no ip address
+ shutdown
+ duplex full
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+end

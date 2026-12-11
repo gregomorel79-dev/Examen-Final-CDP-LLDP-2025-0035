@@ -1,0 +1,76 @@
+! SW1-2025-0035 - Switch IOSvL2
+! Puerto de acceso g0/2 (PC-USUARIO) con CDP/LLDP deshabilitados; trunks g0/0 y g0/1 los mantienen.
+version 15.2
+no service password-encryption
+service compress-config
+hostname SW1-2025-0035
+no aaa new-model
+!
+vtp domain LAB-2025-0035
+vtp mode transparent
+no ip domain-lookup
+ip cef
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan 20
+ name USUARIOS
+vlan 30
+ name VOZ
+vlan 99
+ name GESTION
+lldp run
+!
+interface GigabitEthernet0/0
+ description TRUNK-a-R1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet0/1
+ description TRUNK-a-SW2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet0/2
+ description ACCESO-PC-USUARIO
+ switchport access vlan 20
+ switchport mode access
+ switchport voice vlan 30
+ negotiation auto
+ no lldp transmit
+ no lldp receive
+ no cdp enable
+!
+interface GigabitEthernet0/3
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/1
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/2
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/3
+ shutdown
+ negotiation auto
+!
+interface Vlan99
+ ip address 10.20.35.2 255.255.255.0
+!
+ip default-gateway 10.20.35.1
+ip forward-protocol nd
+ip route 0.0.0.0 0.0.0.0 10.20.35.1
+!
+line con 0
+line aux 0
+line vty 0 4
+end
